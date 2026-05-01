@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Certificate Verification - Baliboyina Anvetha</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      min-height: 100vh;
+      /* purple-left to blue-right gradient exactly matching original */
+      background: linear-gradient(120deg, #5b2d8e 0%, #3040a0 45%, #1a72e8 100%);
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+    }
+
+    .page-wrapper {
+      width: 100%;
+      max-width: 760px;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ── GRADIENT HEADER ── */
+    .header {
+      padding: 56px 48px 44px;
+      text-align: center;
+    }
+
+    .header h1 {
+      font-size: 32px;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 22px;
+      letter-spacing: -0.2px;
+    }
+
+    .verified-pill {
+      display: inline-block;
+      background: rgba(255,255,255,0.15);
+      border: 1.5px solid rgba(255,255,255,0.40);
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 2.5px;
+      padding: 9px 30px;
+      border-radius: 50px;
+    }
+
+    /* ── LIGHT GREY BODY ── */
+    .body-card {
+      background: #eef0f5;
+      flex: 1;
+      padding: 40px 48px 0;
+    }
+
+    /* ── CERTIFICATE ID BOX ── */
+    .cert-id-box {
+      background: linear-gradient(135deg, #2b3585 0%, #1a5ccc 100%);
+      border-radius: 14px;
+      padding: 24px 32px;
+      text-align: center;
+      margin-bottom: 38px;
+    }
+
+    .cert-id-box .cid-label {
+      font-size: 14px;
+      color: rgba(255,255,255,0.68);
+      font-weight: 400;
+      margin-bottom: 10px;
+    }
+
+    .cert-id-box .cid-value {
+      font-size: 28px;
+      font-weight: 700;
+      color: #ffffff;
+      letter-spacing: 1.5px;
+    }
+
+    /* ── SECTION ── */
+    .section {
+      margin-bottom: 32px;
+    }
+
+    .section-title {
+      font-size: 19px;
+      font-weight: 600;
+      color: #2a3585;
+      border-bottom: 2px solid #2a3585;
+      padding-bottom: 10px;
+      margin-bottom: 16px;
+    }
+
+    /* ── INFO CARD ── */
+    .info-card {
+      background: #ffffff;
+      border-radius: 10px;
+      padding: 18px 22px;
+      border: 1px solid #dde1ee;
+    }
+
+    .field-label {
+      font-size: 11px;
+      font-weight: 600;
+      color: #8a93b2;
+      text-transform: uppercase;
+      letter-spacing: 1.3px;
+      margin-bottom: 7px;
+    }
+
+    .field-value {
+      font-size: 16px;
+      font-weight: 600;
+      color: #1e2a6e;
+      line-height: 1.4;
+    }
+
+    /* full-width single card */
+    .row-full {
+      display: grid;
+      grid-template-columns: 1fr;
+      margin-bottom: 12px;
+    }
+
+    /* 3-column row */
+    .row-3 {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    /* 1-of-3 left-aligned row (company) */
+    .row-1of3 {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 0;
+    }
+
+    .row-1of3 .info-card {
+      grid-column: 1;
+    }
+
+    /* ── DARK FOOTER ── */
+    .footer {
+      background: #1a1d2e;
+      padding: 20px 48px;
+      text-align: center;
+      margin-top: 40px;
+    }
+
+    .footer p {
+      font-size: 14px;
+      color: rgba(255,255,255,0.72);
+      font-weight: 400;
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 680px) {
+      .header { padding: 40px 24px 32px; }
+      .header h1 { font-size: 24px; }
+      .body-card { padding: 28px 20px 0; }
+      .cert-id-box { padding: 20px 18px; }
+      .cert-id-box .cid-value { font-size: 20px; letter-spacing: 0.8px; }
+      .row-3 { grid-template-columns: 1fr; }
+      .row-1of3 { grid-template-columns: 1fr; }
+      .footer { padding: 18px 20px; }
+    }
+
+    @media (max-width: 420px) {
+      .header h1 { font-size: 19px; }
+      .cert-id-box .cid-value { font-size: 16px; }
+      .section-title { font-size: 16px; }
+      .field-value { font-size: 15px; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="page-wrapper">
+
+  <!-- HEADER -->
+  <div class="header">
+    <h1>✓ Valid Certificate Verified</h1>
+    <div class="verified-pill">VERIFIED</div>
+  </div>
+
+  <!-- BODY -->
+  <div class="body-card">
+
+    <!-- CERTIFICATE ID -->
+    <div class="cert-id-box">
+      <div class="cid-label">Certificate ID</div>
+      <div class="cid-value">EAF78D3D2079EC45</div>
+    </div>
+
+    <!-- STUDENT INFORMATION -->
+    <div class="section">
+      <div class="section-title">Student Information</div>
+      <div class="row-full">
+        <div class="info-card">
+          <div class="field-label">Student Name</div>
+          <div class="field-value">Avula Nagalakshmi</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- COURSE DETAILS -->
+    <div class="section">
+      <div class="section-title">Course Details</div>
+      <div class="row-3">
+        <div class="info-card">
+          <div class="field-label">Course Name</div>
+          <div class="field-value">Artificial Intelligence</div>
+        </div>
+        <div class="info-card">
+          <div class="field-label">Category</div>
+          <div class="field-value">Internship</div>
+        </div>
+        <div class="info-card">
+          <div class="field-label">Duration</div>
+          <div class="field-value">16 Weeks</div>
+        </div>
+      </div>
+      <div class="row-1of3">
+        <div class="info-card">
+          <div class="field-label">Company Name</div>
+          <div class="field-value">CODTECH IT SOLUTIONS PRIVATE LIMITED</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- INTERNSHIP PERIOD -->
+    <div class="section">
+      <div class="section-title">Internship Period</div>
+      <div class="row-full">
+        <div class="info-card">
+          <div class="field-label">Start Date</div>
+          <div class="field-value">03 January 2026</div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- end body-card -->
+
+  <!-- DARK FOOTER -->
+  <div class="footer">
+    <p>This certificate has been verified and is authentic.</p>
+  </div>
+
+</div>
+
+</body>
+</html>
